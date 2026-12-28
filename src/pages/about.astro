@@ -27,28 +27,44 @@ const age = ageFromBirthdate();
         <div class="container">
 
             <div class="about-header">
-                <span class="mono-dim">// about_me.exe</span>
-                <h1 class="about-title">Burak Yılmaz.</h1>
-                <div class="about-age-badge">
-                    <span class="age-number" data-age>{age}</span>
-                    <span class="age-label">years old · Startup Founder · Builder</span>
+                <div class="about-copy">
+                    <span class="mono-dim">// about_me.exe</span>
+                    <h1 class="about-title">Burak Yılmaz.</h1>
+                    <div class="about-age-badge">
+                        <span class="age-number" data-age>{age}</span>
+                        <span class="age-label">years old · Startup Founder · Builder</span>
+                    </div>
+                    <div class="about-intro">
+                        <p>
+                            I don't build projects to pad a resume. I build because I <em>have</em> to. Because an idea appears
+                            and the only way to quiet it is to make it real. That compulsion has produced 300+ projects built across
+                            10+ programming languages, spanning AI, games, systems, hardware, web, and mobile. Some are private or client work, so they're not listed here.
+                        </p>
+                        <p>
+                            I've shipped apps to the <strong>Microsoft Store</strong> (500K+ views, 30K+ installs). I've built
+                            reinforcement learning from first principles. I've controlled LED strips with clap gestures and
+                            real-time music analysis. I've written Windows kernel-level drivers and Minecraft physics
+                            simulations. I've deployed real school management systems to actual classrooms.
+                        </p>
+                        <p>
+                            The language doesn't matter. The framework doesn't matter. The problem matters. And I build until it's solved.
+                        </p>
+                    </div>
                 </div>
-                <div class="about-intro">
-                    <p>
-                        I don't build projects to pad a resume. I build because I <em>have</em> to. Because an idea appears
-                        and the only way to quiet it is to make it real. That compulsion has produced 300+ projects built across
-                        10+ programming languages, spanning AI, games, systems, hardware, web, and mobile. Some are private or client work, so they're not listed here.
-                    </p>
-                    <p>
-                        I've shipped apps to the <strong>Microsoft Store</strong> (500K+ views, 30K+ installs). I've built
-                        reinforcement learning from first principles. I've controlled LED strips with clap gestures and
-                        real-time music analysis. I've written Windows kernel-level drivers and Minecraft physics
-                        simulations. I've deployed real school management systems to actual classrooms.
-                    </p>
-                    <p>
-                        The language doesn't matter. The framework doesn't matter. The problem matters. And I build until it's solved.
-                    </p>
-                </div>
+
+                <figure class="about-portrait">
+                    <div class="about-portrait-frame" id="about-portrait-frame">
+                        <img
+                            src="/about-portrait.webp"
+                            alt="Burak Yılmaz"
+                            width="480"
+                            height="600"
+                            draggable="false"
+                            class="about-portrait-img select-none pointer-events-none"
+                        />
+                        <div class="about-portrait-shield" aria-hidden="true"></div>
+                    </div>
+                </figure>
             </div>
 
             <!-- JOURNEY TIMELINE -->
@@ -230,7 +246,62 @@ const age = ageFromBirthdate();
         text-overflow: ellipsis;
     }
 
-    .about-header { margin-bottom: 5rem; }
+    .about-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+        gap: 2.5rem 3rem;
+        align-items: start;
+        margin-bottom: 5rem;
+    }
+
+    .about-copy { min-width: 0; }
+
+    .about-portrait {
+        margin: 0;
+        justify-self: end;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .about-portrait-frame {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--accent);
+        border-radius: 4px;
+        background: var(--accent-dim);
+        box-shadow: var(--glow);
+        -webkit-touch-callout: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .about-portrait-img,
+    .select-none {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-user-drag: none;
+        -webkit-touch-callout: none;
+    }
+
+    .pointer-events-none,
+    .about-portrait-img {
+        pointer-events: none;
+    }
+
+    .about-portrait-shield {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: transparent;
+        -webkit-touch-callout: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
 
     .about-title {
         font-family: var(--font-display);
@@ -436,4 +507,29 @@ const age = ageFromBirthdate();
         box-shadow: 0 0 30px var(--accent-dim);
         transform: translateY(-2px);
     }
+
+    @media (max-width: 860px) {
+        .about-header {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .about-portrait {
+            justify-self: center;
+            max-width: 240px;
+            order: -1;
+        }
+
+        .about-copy { order: 0; }
+    }
 </style>
+
+<script>
+    const portraitFrame = document.getElementById('about-portrait-frame');
+    const preventPortraitSave = (event: Event) => {
+        event.preventDefault();
+    };
+
+    portraitFrame?.addEventListener('contextmenu', preventPortraitSave);
+    portraitFrame?.addEventListener('dragstart', preventPortraitSave);
+</script>

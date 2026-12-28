@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /about-portrait.webp
 
 Sitemap: https://brksfrb.com/sitemap-index.xml

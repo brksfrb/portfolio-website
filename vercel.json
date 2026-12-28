@@ -1,0 +1,13 @@
+{
+  "headers": [
+    {
+      "source": "/about-portrait.webp",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noimageindex"
+        }
+      ]
+    }
+  ]
+}
